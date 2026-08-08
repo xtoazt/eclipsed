@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="100%" height="100%" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <title>eclipsed — serverless peer-to-peer chat</title>
+  <desc>A complete peer-to-peer chat client packaged as one SVG document. No server, no database.</desc>
+  <rect width="100%" height="100%" fill="#02070d"/>
+  <foreignObject x="0" y="0" width="100%" height="100%">
+    <xhtml:div xmlns="http://www.w3.org/1999/xhtml" id="root">
+      <style>/*{{CSS}}*/</style>
+
+      <!-- liquid glass: a low-frequency turbulence normal field bends the video behind the frosted panels -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="lg-defs" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="lg-lens" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+            <feTurbulence id="lg-turb" type="fractalNoise" baseFrequency="0.007 0.009" numOctaves="2" seed="11" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+      </svg>
+
+      <video id="bgvid" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline">
+        <source src="{{WEBM}}" type="video/webm"/>
+        <source src="{{VIDEO}}" type="video/mp4"/>
+      </video>
+      <div id="bgtint"></div>
+
+      <div id="app">
+        <header class="glass">
+          <button id="btn-left" class="btn sm ghost only-mobile">☰</button>
+          <span class="brand">eclipsed</span>
+          <span id="adminbadge" class="badge admin" style="display:none">admin</span>
+          <span class="spacer"></span>
+          <span class="status"><span id="peerdot" class="dot off"></span><span id="peercount">0 peers</span></span>
+          <button id="btn-newroom" class="btn sm">Room</button>
+          <button id="btn-link" class="btn sm">Link device</button>
+          <button id="btn-right" class="btn sm ghost only-mobile">People</button>
+        </header>
+
+        <div id="callbar" class="glass">
+          <span class="dot pulse"></span>
+          <span>Voice · <b id="callroom"></b></span>
+          <span class="dim tiny" id="callpeers"></span>
+          <span class="spacer" style="flex:1"></span>
+          <button id="btn-mute" class="btn sm">Mute</button>
+          <button id="btn-hangup" class="btn sm danger">Hang up</button>
+        </div>
+
+        <main>
+          <aside class="left glass">
+            <div class="pane-h">Rooms</div>
+            <div id="rooms" class="scroll" style="flex:1"></div>
+            <div class="pane-h" style="border-top:1px solid rgba(150,180,200,.12)">You</div>
+            <div style="padding:0 .85rem .85rem;display:flex;align-items:center;gap:.5rem">
+              <span id="me-swatch" class="dot" style="width:.8rem;height:.8rem"></span>
+              <input id="me-name" placeholder="your name" maxlength="24"/>
+            </div>
+            <div class="tiny mono dim" style="padding:0 .85rem .85rem"><span id="me-hex"></span> · permanent</div>
+          </aside>
+
+          <section class="chat glass">
+            <div class="chat-h">
+              <h2 id="room-title" style="font-size:.92rem"># global</h2>
+              <span class="spacer" style="flex:1"></span>
+              <span id="ai-state" class="tiny dim"></span>
+              <button id="btn-call" class="btn sm">Voice</button>
+            </div>
+            <div id="log" class="scroll"></div>
+            <div class="composer">
+              <div id="autocomplete" class="glass thick"></div>
+              <div class="row">
+                <textarea id="input" rows="1" placeholder="Message #global"></textarea>
+                <button id="send" class="btn primary">Send</button>
+              </div>
+            </div>
+          </section>
+
+          <aside class="right glass">
+            <div class="pane-h">People</div>
+            <div id="roster" class="scroll" style="flex:1"></div>
+          </aside>
+        </main>
+      </div>
+
+      <div id="toasts"></div>
+      <div id="modalwrap"></div>
+
+      <div id="gate">
+        <div class="card glass thick">
+          <div id="gate-swatch" class="swatch"></div>
+          <h1>eclipsed</h1>
+          <p>Peer-to-peer. No server, no database — your device is the network.</p>
+          <div class="fld" style="margin-bottom:.65rem">
+            <input id="gate-name" placeholder="choose a name" maxlength="24"/>
+          </div>
+          <div class="tiny mono dim" style="margin-bottom:1rem">your permanent colour · <span id="gate-hex"></span></div>
+          <button id="gate-enter" class="btn primary" style="width:100%">Enable notifications &amp; enter</button>
+          <p id="gate-err" class="tiny" style="color:#d98d93;margin-top:.65rem;min-height:1rem"></p>
+        </div>
+      </div>
+
+      <script type="text/javascript">/*{{JS}}*/</script>
+    </xhtml:div>
+  </foreignObject>
+</svg>
