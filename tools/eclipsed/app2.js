@@ -204,6 +204,12 @@ const Calls = {
     const t = Net.localStream.getAudioTracks()[0]; if (!t) return;
     t.enabled = !t.enabled; this.active.muted = !t.enabled; UI.renderCallbar();
   },
+  peerLeft(id) {
+    // Peer vanished mid-call: drop their remote audio and refresh the callbar.
+    const a = this.audios.get(id);
+    if (a) { a.remove(); this.audios.delete(id); }
+    UI.renderCallbar();
+  },
   signal(m) {
     if (m.from === ME.id) return;
     if (m.kind === "join") {

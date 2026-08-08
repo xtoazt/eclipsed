@@ -252,6 +252,7 @@ const Net = {
     try { p.pc.close(); } catch (e) {}
     this.peers.delete(id);
     Roster.offline(id);
+    if (typeof Calls !== "undefined" && Calls.peerLeft) Calls.peerLeft(id);
     UI.renderStatus();
   },
 
